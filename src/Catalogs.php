@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Greenter\SunatCatalog;
 
 /**
- * Catálogos de SUNAT (Anexo 8). Cada catálogo se carga la primera vez que se usa.
+ * Catálogos de SUNAT (Anexo 8) de una fuente. Cada catálogo se carga la primera vez que se usa.
  */
 final class Catalogs
 {
@@ -17,11 +17,12 @@ final class Catalogs
     private array $loaded = [];
 
     /**
-     * @param string|null $resourcesDir Directorio con los datos (por defecto, resources/ del paquete)
+     * @param Source|string|null $source Fuente de los datos (por defecto Source::Cpe) o directorio con datos propios
      */
-    public function __construct(?string $resourcesDir = null)
+    public function __construct(Source|string|null $source = null)
     {
-        $this->directory = rtrim($resourcesDir ?? dirname(__DIR__).'/resources', '/\\');
+        $directory = is_string($source) ? $source : ($source ?? Source::Cpe)->getDirectory();
+        $this->directory = rtrim($directory, '/\\');
     }
 
     /**
@@ -87,7 +88,7 @@ final class Catalogs
 
     private function getFilename(string $id): ?string
     {
-        if (!preg_match('/^\d{2}(\.\d+)?$/', $id)) {
+        if (!preg_match('/^(\d{2}(\.\d+)?|[A-Z]-\d{2})$/', $id)) {
             return null;
         }
 
@@ -97,11 +98,11 @@ final class Catalogs
     }
 
     /**
-     * "6" => "06"; los ids de dos dígitos y los subcatálogos ("25.1") no cambian.
+     * "6" => "06" y "d-37" => "D-37"; los ids de dos dígitos y los subcatálogos ("25.1") no cambian.
      */
     private function normalizeId(string $id): string
     {
-        $id = trim($id);
+        $id = strtoupper(trim($id));
 
         return preg_match('/^\d$/', $id) ? '0'.$id : $id;
     }

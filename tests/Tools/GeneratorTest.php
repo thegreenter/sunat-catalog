@@ -49,7 +49,7 @@ class GeneratorTest extends TestCase
 
     public function testGenerate(): void
     {
-        $extractor = new CatalogExtractor(new XlsxReader(self::FIXTURE), ['02'], ['25.1']);
+        $extractor = new CatalogExtractor(new XlsxReader(self::FIXTURE), ['02'], ['25.1'], ['Otros Listados']);
         (new ResourceWriter($this->directory))->write($extractor->extractCatalogs(), $extractor->extractReturnCodes(), [
             'document' => 'Prueba',
             'version' => '01.01.2026',
@@ -58,7 +58,8 @@ class GeneratorTest extends TestCase
         ]);
 
         $catalogs = new Catalogs($this->directory);
-        $this->assertSame(['01', '02', '22', '27'], $catalogs->getIds());
+        $this->assertSame(['01', '02', '22', '27', 'D-37'], $catalogs->getIds());
+        $this->assertSame('SUCAMEC', $catalogs->get('d-37')->get('01')->getAttribute('abreviatura'));
         $this->assertSame('Comprobante de Percepción', $catalogs->getDescription('01', '40'));
         $this->assertSame('Línea con'."\n".'salto y espacio', $catalogs->getDescription('27', '1'));
         $this->assertSame('0.5', $catalogs->get('22')->get('03')->getAttribute('porcentaje'));
@@ -68,6 +69,18 @@ class GeneratorTest extends TestCase
         $codes = new ReturnCodes($this->directory);
         $this->assertCount(3, $codes);
         $this->assertSame('El documento ya fue presentado anteriormente.', $codes->getMessage('4000'));
+    }
+
+    /**
+     * Una fila inesperada (ejm: un título de sección no declarado) detiene la generación.
+     */
+    public function testUnexpectedRow(): void
+    {
+        $extractor = new CatalogExtractor(new XlsxReader(self::FIXTURE), ['02'], ['25.1']);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Otros Listados');
+        $extractor->extractCatalogs();
     }
 
     public function testInvalidFile(): void

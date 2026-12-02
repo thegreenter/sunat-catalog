@@ -7,7 +7,7 @@ namespace Greenter\SunatCatalog;
 use Countable;
 
 /**
- * Códigos de retorno de SUNAT (errores y observaciones de la validación de comprobantes).
+ * Códigos de retorno de SUNAT (errores y observaciones de la validación) de una fuente.
  */
 final class ReturnCodes implements Countable
 {
@@ -19,11 +19,12 @@ final class ReturnCodes implements Countable
     private ?array $messages = null;
 
     /**
-     * @param string|null $resourcesDir Directorio con los datos (por defecto, resources/ del paquete)
+     * @param Source|string|null $source Fuente de los datos (por defecto Source::Cpe) o directorio con datos propios
      */
-    public function __construct(?string $resourcesDir = null)
+    public function __construct(Source|string|null $source = null)
     {
-        $this->file = rtrim($resourcesDir ?? dirname(__DIR__).'/resources', '/\\').'/return-codes.php';
+        $directory = is_string($source) ? $source : ($source ?? Source::Cpe)->getDirectory();
+        $this->file = rtrim($directory, '/\\').'/return-codes.php';
     }
 
     public function has(?string $code): bool

@@ -6,6 +6,7 @@ namespace Greenter\SunatCatalog\Tests;
 
 use Greenter\SunatCatalog\ReturnCodes;
 use Greenter\SunatCatalog\ReturnCodeType;
+use Greenter\SunatCatalog\Source;
 use PHPUnit\Framework\TestCase;
 
 class ReturnCodesTest extends TestCase
@@ -60,15 +61,24 @@ class ReturnCodesTest extends TestCase
         ];
     }
 
-    public function testAllCodes(): void
+    /**
+     * @dataProvider sourceProvider
+     */
+    public function testAllCodes(Source $source): void
     {
-        $messages = $this->codes->getMessages();
+        $codes = new ReturnCodes($source);
+        $messages = $codes->getMessages();
 
-        $this->assertCount(count($messages), $this->codes);
+        $this->assertCount(count($messages), $codes);
         $this->assertGreaterThan(2000, count($messages));
         foreach ($messages as $code => $message) {
             $this->assertMatchesRegularExpression('/^\d{4}$/', (string)$code);
             $this->assertNotSame('', $message);
         }
+    }
+
+    public function sourceProvider(): array
+    {
+        return [[Source::Cpe], [Source::Gre]];
     }
 }
