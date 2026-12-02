@@ -1,0 +1,9 @@
+* text=auto
+*.xlsx binary
+/.github export-ignore
+/docs export-ignore
+/tests export-ignore
+/tools export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+phpunit.xml.dist export-ignore

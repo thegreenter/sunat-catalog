@@ -1,0 +1,45 @@
+{
+    "name": "greenter/sunat-catalog",
+    "description": "Catálogos de SUNAT (Anexo 8) y códigos de retorno de los comprobantes electrónicos - Perú",
+    "keywords": ["greenter", "sunat", "catalogos", "facturacion-electronica", "peru"],
+    "homepage": "https://greenter.dev/",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Giancarlos Salas",
+            "email": "giansalex@gmail.com"
+        }
+    ],
+    "support": {
+        "forum": "https://community.greenter.dev/"
+    },
+    "type": "library",
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "ext-dom": "*",
+        "ext-zip": "*",
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Greenter\\SunatCatalog\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Greenter\\SunatCatalog\\Tests\\": "tests/",
+            "Greenter\\SunatCatalog\\Tools\\": "tools/src/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "generate": "@php tools/generate.php"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0-dev"
+        }
+    }
+}
