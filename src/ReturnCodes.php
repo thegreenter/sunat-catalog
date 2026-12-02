@@ -14,7 +14,7 @@ final class ReturnCodes implements Countable
     private string $file;
 
     /**
-     * @var array<string, string>|null
+     * @var array<array-key, string>|null
      */
     private ?array $messages = null;
 
@@ -54,12 +54,14 @@ final class ReturnCodes implements Countable
     }
 
     /**
-     * @return array<string, string> Código => descripción
+     * Código => descripción. Los códigos sin cero a la izquierda ("2017") son claves int en los arrays de PHP.
+     *
+     * @return array<array-key, string>
      */
     public function getMessages(): array
     {
         if ($this->messages === null) {
-            /** @var array<string, string> $messages */
+            /** @var array<array-key, string> $messages */
             $messages = require $this->file;
             $this->messages = $messages;
         }

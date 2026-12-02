@@ -149,7 +149,8 @@ count($codes);                              // 2077
 
 El tipo se deduce del rango. Se verificó contra las hojas de reglas del Excel 26.08.2026: los 689 códigos que aparecen
 como ERROR u OBSERVACION respetan los rangos, sin excepciones. Un código que no es numérico de 1 a 4 dígitos devuelve
-`null` en `getMessage()` y `getType()`.
+`null` en `getMessage()` y `getType()`. En `getMessages()`, igual que en `Catalog::getItems()`, los códigos sin cero a
+la izquierda ("2017") son claves `int` del array.
 
 ## 5. Formato de los datos
 
