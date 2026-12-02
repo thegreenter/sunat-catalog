@@ -7,6 +7,7 @@ namespace Greenter\SunatCatalog\Tests;
 use Greenter\SunatCatalog\CatalogItem;
 use Greenter\SunatCatalog\CatalogNotFoundException;
 use Greenter\SunatCatalog\Catalogs;
+use Greenter\SunatCatalog\Source;
 use PHPUnit\Framework\TestCase;
 
 class CatalogsTest extends TestCase
@@ -102,6 +103,7 @@ class CatalogsTest extends TestCase
             'no existe' => ['99'],
             'excluido' => ['25.1'],
             'ruta' => ['../source'],
+            'de la GRE' => ['D-37'],
             'vacío' => [''],
         ];
     }
@@ -117,11 +119,16 @@ class CatalogsTest extends TestCase
 
     /**
      * Todos los catálogos publicados se cargan y tienen códigos y descripciones no vacíos.
+     *
+     * @dataProvider sourceProvider
      */
-    public function testAllCatalogs(): void
+    public function testAllCatalogs(Source $source): void
     {
-        foreach ($this->catalogs->getIds() as $id) {
-            $catalog = $this->catalogs->get($id);
+        $catalogs = new Catalogs($source);
+        $this->assertSame($source->value, $catalogs->getSource()['source']);
+
+        foreach ($catalogs->getIds() as $id) {
+            $catalog = $catalogs->get($id);
 
             $this->assertSame($id, $catalog->getId());
             $this->assertNotSame('', $catalog->getName());
@@ -131,5 +138,10 @@ class CatalogsTest extends TestCase
                 $this->assertNotSame('', $item->getDescription());
             }
         }
+    }
+
+    public function sourceProvider(): array
+    {
+        return [[Source::Cpe], [Source::Gre]];
     }
 }

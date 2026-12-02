@@ -3,6 +3,7 @@
 // Generado por tools/generate.php desde "Reglas de validación 26.08.2026.xlsx" (versión 26.08.2026). No editar a mano.
 
 return [
+    'source' => 'cpe',
     'document' => 'Reglas de validación de los comprobantes electrónicos (SUNAT)',
     'version' => '26.08.2026',
     'file' => 'Reglas de validación 26.08.2026.xlsx',

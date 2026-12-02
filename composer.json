@@ -1,6 +1,6 @@
 {
     "name": "greenter/sunat-catalog",
-    "description": "Catálogos de SUNAT (Anexo 8) y códigos de retorno de los comprobantes electrónicos - Perú",
+    "description": "Catálogos de SUNAT (Anexo 8) y códigos de retorno de los comprobantes electrónicos y la guía de remisión electrónica - Perú",
     "keywords": ["greenter", "sunat", "catalogos", "facturacion-electronica", "peru"],
     "homepage": "https://greenter.dev/",
     "license": "MIT",

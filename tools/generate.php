@@ -3,11 +3,14 @@
 declare(strict_types=1);
 
 /*
- * Regenera resources/ desde el Excel de Reglas de validación de SUNAT.
+ * Regenera resources/{fuente}/ desde un Excel de validaciones de SUNAT.
  *
- * Uso: php tools/generate.php RUTA/Reglas_de_validacion.xlsx [--version=DD.MM.AAAA]
+ * Uso: php tools/generate.php --source=cpe|gre RUTA.xlsx [--version=DD.MM.AAAA]
  *
- * Si no se indica --version, se toma la fecha DD.MM.AAAA del nombre del archivo.
+ * - cpe: Reglas de validación de los comprobantes electrónicos (ejm: "Reglas de validación 26.08.2026.xlsx").
+ * - gre: Validaciones de la guía de remisión electrónica (ejm: "ValidacionesGREv20261106_publicacion_v1.0.xlsx").
+ *
+ * Si no se indica --version, se toma del nombre del archivo: DD.MM.AAAA o vAAAAMMDD.
  */
 
 use Greenter\SunatCatalog\Tools\CatalogExtractor;
@@ -16,10 +19,10 @@ use Greenter\SunatCatalog\Tools\XlsxReader;
 
 require dirname(__DIR__).'/vendor/autoload.php';
 
-$args = array_slice($argv, 1);
+$usage = "Uso: php tools/generate.php --source=cpe|gre RUTA.xlsx [--version=DD.MM.AAAA]\n";
 $options = [];
 $files = [];
-foreach ($args as $arg) {
+foreach (array_slice($argv, 1) as $arg) {
     if (preg_match('/^--(\w+)=(.*)$/', $arg, $match)) {
         $options[$match[1]] = $match[2];
     } else {
@@ -27,27 +30,36 @@ foreach ($args as $arg) {
     }
 }
 
-if (count($files) !== 1) {
-    fwrite(STDERR, "Uso: php tools/generate.php RUTA/Reglas_de_validacion.xlsx [--version=DD.MM.AAAA]\n");
+$definitions = require __DIR__.'/definitions.php';
+$source = $options['source'] ?? '';
+if (count($files) !== 1 || !isset($definitions[$source])) {
+    fwrite(STDERR, $usage);
     exit(1);
 }
 
 $file = $files[0];
-$version = $options['version'] ?? (preg_match('/(\d{2}\.\d{2}\.\d{4})/', basename($file), $m) ? $m[1] : null);
+$version = $options['version'] ?? null;
+if ($version === null && preg_match('/(\d{2}\.\d{2}\.\d{4})/', basename($file), $m)) {
+    $version = $m[1];
+} elseif ($version === null && preg_match('/v(\d{4})(\d{2})(\d{2})/', basename($file), $m)) {
+    $version = "$m[3].$m[2].$m[1]";
+}
+
 if ($version === null) {
-    fwrite(STDERR, "No se encontró la versión (DD.MM.AAAA) en el nombre del archivo: indicar --version.\n");
+    fwrite(STDERR, "No se encontró la versión (DD.MM.AAAA o vAAAAMMDD) en el nombre del archivo: indicar --version.\n");
     exit(1);
 }
 
-$definitions = require __DIR__.'/definitions.php';
+$definition = $definitions[$source];
 
 try {
-    $extractor = new CatalogExtractor(new XlsxReader($file), $definitions['references'], $definitions['excluded']);
+    $extractor = new CatalogExtractor(new XlsxReader($file), $definition['references'], $definition['excluded'], $definition['headings'] ?? []);
     $catalogs = $extractor->extractCatalogs();
     $returnCodes = $extractor->extractReturnCodes();
 
-    (new ResourceWriter(dirname(__DIR__).'/resources'))->write($catalogs, $returnCodes, [
-        'document' => 'Reglas de validación de los comprobantes electrónicos (SUNAT)',
+    (new ResourceWriter(dirname(__DIR__).'/resources/'.$source))->write($catalogs, $returnCodes, [
+        'source' => $source,
+        'document' => $definition['document'],
         'version' => $version,
         'file' => basename($file),
         'sha256' => (string)hash_file('sha256', $file),
@@ -57,4 +69,4 @@ try {
     exit(1);
 }
 
-printf("%d catálogos y %d códigos de retorno (versión %s).\n", count($catalogs), count($returnCodes), $version);
+printf("%s: %d catálogos y %d códigos de retorno (versión %s).\n", $source, count($catalogs), count($returnCodes), $version);

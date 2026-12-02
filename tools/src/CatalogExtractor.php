@@ -18,11 +18,13 @@ final class CatalogExtractor
     /**
      * @param list<string> $references Catálogos que solo remiten a un estándar externo (ISO 4217, UN/ECE, INEI, ...)
      * @param list<string> $excluded   Catálogos con estructura especial que no se publican
+     * @param list<string> $headings   Títulos de sección entre catálogos (filas con una sola celda) que se omiten
      */
     public function __construct(
         private XlsxReader $reader,
         private array $references,
         private array $excluded,
+        private array $headings = [],
     ) {
     }
 
@@ -117,6 +119,10 @@ final class CatalogExtractor
         $attributes = $this->getAttributeNames($header);
         $items = [];
         foreach ($data as $cells) {
+            if (count($cells) === 1 && in_array($cells[0] ?? null, $this->headings, true)) {
+                continue;
+            }
+
             $code = $cells[0] ?? '';
             $description = $cells[1] ?? '';
             if ($code === '' || $description === '') {
