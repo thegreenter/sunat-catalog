@@ -7,7 +7,7 @@ declare(strict_types=1);
  *
  * Uso: php tools/generate.php --source=cpe|gre RUTA.xlsx [--version=DD.MM.AAAA]
  *
- * - cpe: Reglas de validación de los comprobantes electrónicos (ejm: "Reglas de validación 26.08.2026.xlsx").
+ * - cpe: Reglas de validación de los comprobantes electrónicos (ejm: "AjustesValidacionesCPEv20261217.xlsx").
  * - gre: Validaciones de la guía de remisión electrónica (ejm: "ValidacionesGREv20261106_publicacion_v1.0.xlsx").
  *
  * Si no se indica --version, se toma del nombre del archivo: DD.MM.AAAA o vAAAAMMDD.

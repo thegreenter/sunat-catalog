@@ -6,7 +6,7 @@ PHP 8.1+.
 
 | Fuente | Excel de SUNAT | Catálogos | Códigos de retorno |
 |---|---|---|---|
-| `Source::Cpe` (por defecto) | Reglas de validación de los comprobantes electrónicos **26.08.2026** | 41 | 2077 |
+| `Source::Cpe` (por defecto) | Reglas de validación de los comprobantes electrónicos **17.12.2026** | 41 | 2077 |
 | `Source::Gre` | Validaciones de la guía de remisión electrónica **06.11.2026** | 14 | 2040 |
 
 Un mismo catálogo puede tener contenido distinto en cada fuente: cada documento se valida con el de su Excel.
@@ -122,7 +122,7 @@ El catálogo 62 aún no se publica.
 
 ```bash
 composer install
-php tools/generate.php --source=cpe "Reglas de validación DD.MM.AAAA.xlsx"
+php tools/generate.php --source=cpe "AjustesValidacionesCPEvAAAAMMDD.xlsx"
 php tools/generate.php --source=gre "ValidacionesGREvAAAAMMDD_publicacion_v1.0.xlsx"
 ```
 
