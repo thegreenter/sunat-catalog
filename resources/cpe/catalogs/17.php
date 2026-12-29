@@ -1,6 +1,6 @@
 <?php
 
-// Generado por tools/generate.php desde "Reglas de validación 26.08.2026.xlsx" (versión 26.08.2026). No editar a mano.
+// Generado por tools/generate.php desde "AjustesValidacionesCPEv20261217.xlsx" (versión 17.12.2026). No editar a mano.
 
 return [
     'id' => '17',

@@ -1,6 +1,6 @@
 <?php
 
-// Generado por tools/generate.php desde "Reglas de validación 26.08.2026.xlsx" (versión 26.08.2026). No editar a mano.
+// Generado por tools/generate.php desde "AjustesValidacionesCPEv20261217.xlsx" (versión 17.12.2026). No editar a mano.
 
 return [
     '0100' => 'El sistema no puede responder su solicitud. Intente nuevamente o comuníquese con su Administrador',
@@ -1106,7 +1106,7 @@ return [
     '2990' => 'El comprobante (electronico) a la que hace referencia la nota, se encuentra anulado o rechazada.',
     '2991' => 'El tipo de documento modificado por la Nota de credito debe ser comprobante de servicio publico',
     '2992' => 'El XML no contiene el tag de la tasa del tributo de la línea',
-    '2993' => 'El factor de afectación de IGV por linea debe ser diferente a 0.00.',
+    '2993' => 'La tasa de lGV/IVAP no es valida',
     '2994' => 'La categoría de impuesto de la línea no corresponde al valor esperado (catalogo 5)',
     '2995' => 'El XML no contiene el tag o no existe información del código internacional de tributo de la línea',
     '2996' => 'El XML no contiene el tag o no existe información del nombre de tributo de la línea',
@@ -1574,7 +1574,7 @@ return [
     '3459' => 'El dato ingresado como codigo del puerto no corresponde a un valor esperado',
     '3460' => 'El dato ingresado como codigo del aeropuerto no corresponde a un valor esperado',
     '3461' => 'La forma de pago y/o número de cuota no pueden estar contenidos en el mismo cac:PaymentTerms',
-    '3462' => 'La tasa del IGV debe ser la misma en todas las líneas o ítems del documento y debe corresponder con una tasa vigente.',
+    '3462' => 'La tasa del IGV debe ser la misma en todas las líneas o ítems del documento',
     '3496' => 'El Código producto de SUNAT no es válido',
     '3497' => 'El tipo de contrato debe ser 1-ventas o 2-adquisiciones',
     '3498' => 'No se permite mas de un numero de contrato de colaboracion empresarial',

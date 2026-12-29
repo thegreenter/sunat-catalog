@@ -112,7 +112,7 @@ class CatalogsTest extends TestCase
     {
         $source = $this->catalogs->getSource();
 
-        $this->assertSame('26.08.2026', $source['version']);
+        $this->assertSame('17.12.2026', $source['version']);
         $this->assertContains('06', $this->catalogs->getIds());
         $this->assertNotContains('25.1', $this->catalogs->getIds());
     }

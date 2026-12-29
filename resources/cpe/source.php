@@ -1,13 +1,13 @@
 <?php
 
-// Generado por tools/generate.php desde "Reglas de validación 26.08.2026.xlsx" (versión 26.08.2026). No editar a mano.
+// Generado por tools/generate.php desde "AjustesValidacionesCPEv20261217.xlsx" (versión 17.12.2026). No editar a mano.
 
 return [
     'source' => 'cpe',
     'document' => 'Reglas de validación de los comprobantes electrónicos (SUNAT)',
-    'version' => '26.08.2026',
-    'file' => 'Reglas de validación 26.08.2026.xlsx',
-    'sha256' => 'cb5e871cfe3b81abea7faf25b156e5d35b21e8c4837979350919926612da73b6',
+    'version' => '17.12.2026',
+    'file' => 'AjustesValidacionesCPEv20261217.xlsx',
+    'sha256' => '815391843eca2eb8ebfae34511880ff14e4def05dba9181bac21e4b4fffbd037',
     'catalogs' => [
         '01',
         '02',

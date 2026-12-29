@@ -1,6 +1,6 @@
 # Especificación de `greenter/sunat-catalog`
 
-Versión de la especificación: 1.0 · Datos: Reglas de validación CPE **26.08.2026** y Validaciones GRE **06.11.2026**
+Versión de la especificación: 1.0 · Datos: Reglas de validación CPE **17.12.2026** y Validaciones GRE **06.11.2026**
 
 ## 1. Objetivo
 
@@ -29,7 +29,7 @@ valida con el de su Excel, así que el paquete publica cada fuente por separado 
 
 | `Source` | Excel de SUNAT | Versión | Catálogos | Códigos de retorno |
 |---|---|---|---|---|
-| `Cpe` (por defecto) | Reglas de validación de los comprobantes electrónicos (factura, boleta, notas, retención, percepción, resúmenes) | 26.08.2026 | 41: 36 con códigos y 5 de referencia | 2077 |
+| `Cpe` (por defecto) | Reglas de validación de los comprobantes electrónicos (factura, boleta, notas, retención, percepción, resúmenes) | 17.12.2026 | 41: 36 con códigos y 5 de referencia | 2077 |
 | `Gre` | Validaciones de la guía de remisión electrónica (remitente y transportista) | 06.11.2026 | 14: 11 con códigos y 3 de referencia | 2040 |
 
 Diferencias entre fuentes en esta versión:
@@ -43,7 +43,7 @@ Diferencias entre fuentes en esta versión:
 | 61 | 26 documentos | Agrega `91` al `95` |
 | 65 | 97 unidades | 277 unidades; 7 de las comunes incluyen el código en la descripción ("DOCENA (12U)") |
 | D-37 | — | Entidades que emiten autorizaciones especiales para el traslado (con `abreviatura`) |
-| Códigos de retorno | 2077 | 2040: 59 solo de la GRE y 16 con otro texto |
+| Códigos de retorno | 2077 | 2040: 59 solo de la GRE y 19 con otro texto |
 
 ### 2.2 Incluido en 1.0
 
@@ -115,7 +115,7 @@ $catalogs->has('D-37');                     // false: D-37 solo está en la GRE
 $catalogs->getDescription('06', '4');       // 'Carnet de extranjería'; null si el catálogo o el código no existen
 $gre->getDescription('20', '19');           // 'Traslado de mercancía extranjera'
 $catalogs->getIds();                        // ['01', '02', ..., '65']
-$catalogs->getSource();                     // ['source' => 'cpe', 'document' => ..., 'version' => '26.08.2026', 'file' => ..., 'sha256' => ..., 'catalogs' => [...]]
+$catalogs->getSource();                     // ['source' => 'cpe', 'document' => ..., 'version' => '17.12.2026', 'file' => ..., 'sha256' => ..., 'catalogs' => [...]]
 ```
 
 Los ids son de dos dígitos (`06`), subcatálogos (`25.1`) o de la forma letra-guion-número (`D-37`).
@@ -254,7 +254,7 @@ sección 4.
 
 ```bash
 composer install
-php tools/generate.php --source=cpe "Reglas de validación 26.08.2026.xlsx"
+php tools/generate.php --source=cpe "AjustesValidacionesCPEv20261217.xlsx"
 php tools/generate.php --source=gre "ValidacionesGREv20261106_publicacion_v1.0.xlsx"
 ```
 
